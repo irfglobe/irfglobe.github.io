@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMARTA2 Virtual Classroom</title>
+<style>body{font-family:sans-serif;max-width:700px;margin:auto;padding:12px;background:#f4f6f8}h1{color:#0b3d91}.card{background:#fff;padding:14px;border-radius:12px;margin:10px 0;box-shadow:0 2px 8px #0001}button{padding:10px 14px;border:0;border-radius:10px;background:#0b3d91;color:#fff;font-weight:700;width:100%;margin-top:8px}input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px} .room{border-left:6px solid #0b3d91} .ok{background:#e6ffe6;padding:10px;border-radius:8px}</style>
+</head><body>
+<h1>SMARTA2 Virtual Classroom</h1>
+<p><b>Kericho Pilot • Litein</b> | Method: Read → Propose → Wait → Act → Report</p>
+
+<div class="card"><h3>Join Class</h3>
+<input id="name" placeholder="Full Name">
+<input id="reg" placeholder="Reg No">
+<input id="code" placeholder="Class Code">
+<button onclick="join()">Join Classroom</button>
+<div id="joined"></div></div>
+
+<div class="card"><h3>📋 Today's Lesson & Lecturer's Board</h3>
+<p><b>Today:</b> Vehicle Systems - PWR, THM, HULL, COMMS</p>
+<p>Rule: No answer without a proposal first. PROBE before GO. RECOVER after fault.</p>
+<p>Link: <a href="index.html">Open SMARTA2 Lite App</a></p></div>
+
+<div class="card room"><h3>Room 1: PWR</h3><p>Lesson: Battery → Starter → Power</p><p>Task: PROBE PWR, Propose, Wait, Act, Report</p>
+<textarea id="r1" placeholder="Your Report: What did you Read? Propose? Report?"></textarea>
+<button onclick="report('Room 1 PWR', 'r1')">Send Report via WhatsApp</button></div>
+
+<div class="card room"><h3>Room 2: THM + HULL</h3><p>Lesson: Cooling + Body / Structure</p><textarea id="r2" placeholder="Your Report..."></textarea>
+<button onclick="report('Room 2 THM+HULL', 'r2')">Send Report via WhatsApp</button></div>
+
+<div class="card room"><h3>Room 3: COMMS + RECOVER</h3><p>Lesson: Comms + Recovery after fault</p><textarea id="r3" placeholder="Your Report..."></textarea>
+<button onclick="report('Room 3 COMMS+RECOVER', 'r3')">Send Report via WhatsApp</button></div>
+
+<div class="card"><h3>✅ Attendance + Score</h3>
+<p id="att">Not joined yet</p>
+<button onclick="mark()">Mark Me Present</button>
+<button onclick="location.href='index.html'">Back to SMARTA2 Lite</button></div>
+
+<script>
+let student="";
+function join(){let n=document.getElementById('name').value;let r=document.getElementById('reg').value;let c=document.getElementById('code').value;
+if(c!=='KER-2026'){alert('Wrong Class Code. Ask lecturer. Hint: KER-2026');return;}
+student=n+' ('+r+')';localStorage.setItem('smarta_student',student);
+document.getElementById('joined').innerHTML='<div class=ok>Welcome '+student+' — You are in!</div>';
+document.getElementById('att').innerText='Present: '+student;}
+function mark(){if(!student)student=localStorage.getItem('smarta_student')||'Student';alert('Marked Present: '+student);localStorage.setItem('smarta_att_'+Date.now(),student);}
+function report(room,id){let t=document.getElementById(id).value;let s=localStorage.getItem('smarta_student')||'Student';
+let msg='SMARTA2 Report%0A'+room+'%0AStudent: '+s+'%0AReport: '+encodeURIComponent(t)+'%0A%0ARead -> Propose -> Wait -> Act -> Report';
+window.open('https://wa.me/?text='+msg,'_blank');}
+</script></body></html>
