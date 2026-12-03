@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMARTA2 Lite</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffffff">
+<style>body{font-family:system-ui;margin:12px;max-width:520px}input,select,button{width:100%;padding:10px;margin:4px 0;font-size:16px}button{font-weight:700}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}pre{background:#f2f2f2;padding:8px;white-space:pre-wrap;word-break:break-word}#st{font-size:22px;font-weight:800}</style></head>
+<body>
+<h2>SMARTA2 Lite</h2><div>Litein → Kericho | Read → Propose → Wait → Act → Report</div>
+<label>Station</label><input id="station" value="Henry + Vehicle 1">
+<label>Route</label><input id="route" value="Litein -> Kericho">
+<div class="row"><div><label>PWR %</label><input id="pwr" type="number" value="86"></div><div><label>THM °C</label><input id="thm" type="number" value="52"></div><div><label>HULL %</label><input id="hull" type="number" value="95"></div><div><label>COMMS %</label><input id="comms" type="number" value="88"></div></div>
+<div>STATUS: <span id="st">WATCH</span></div>
+<label>Delivery</label><select id="deliv"><option>PICKUP</option><option selected>IN TRANSIT</option><option>DELIVERED</option></select>
+<button onclick="doAct('PROBE')">PROBE</button>
+<button onclick="doAct('GO')">GO</button>
+<button onclick="doAct('RECOVER')">RECOVER</button>
+<hr><label>PASTE S2FRAME FROM BLUETOOTH</label>
+<input id="bridgeIn" placeholder="S2FRAME PWR=86 THM=52 HULL=95 COMMS=88 STATUS=WATCH">
+<button onclick="applyBridgeFrame(document.getElementById('bridgeIn').value)">FILL FROM BOX</button>
+<hr><label>THM AFTER for SMS</label><input id="thmAfter" type="number" value="38">
+<button onclick="copySMS()">COPY SMS</button>
+<button onclick="copyWA()">COPY WA</button>
+<button onclick="exportCSV()">EXPORT CSV</button>
+<pre id="log"></pre>
+<script>
+let logs=JSON.parse(localStorage.getItem('s2logs')||'[]');
+function getVals(){let p=+pwr.value,t=+thm.value,h=+hull.value,c=+comms.value;let s='OK';if(t>=70||h<50||p<=15)s='ALERT';else if(t>=50||c<50||p<=30)s='WATCH';st.textContent=s;st.style.color=s=='ALERT'?'red':s=='WATCH'?'orange':'green';return{p,t,h,c,s}}
+function doAct(a){let v=getVals();let r={ts:new Date().toISOString(),station:station.value,route:route.value,action:a,deliv:deliv.value,pwr:v.p,hull:v.h,comms:v.c,thm_before:v.t,thm_after:thmAfter.value,status:v.s};logs.push(r);localStorage.setItem('s2logs',JSON.stringify(logs));render();if(a=='RECOVER'){hull.value=100;getVals();}}
+function applyBridgeFrame(line){let m=line.match(/PWR=(-?\d+)\s+THM=(-?\d+)\s+HULL=(-?\d+)\s+COMMS=(-?\d+)/i);if(!m)return alert('No S2FRAME found');pwr.value=m[1];thm.value=m[2];hull.value=m[3];comms.value=m[4];doAct('BRIDGE_PROBE');}
+function copySMS(){let v=getVals();let txt=`SMARTA2 THM ${v.t} GO ${thmAfter.value} HOLD 2MIN`;navigator.clipboard.writeText(txt);alert(txt);}
+function copyWA(){let v=getVals();let txt=`PROBE: PWR ${v.p} THM ${v.t} HULL ${v.h} COMMS ${v.c} STATUS: ${v.s}\nSTATION: ${station.value} | ROUTE: ${route.value} | DELIV: ${deliv.value}`;navigator.clipboard.writeText(txt);alert(txt);}
+function exportCSV(){let h='timestamp_utc,station_name,route,action,delivery_state,pwr_pct,thm_before_c,thm_after_c,hull_pct,comms_pct,status\n';let rows=logs.map(r=>[r.ts,r.station,r.route,r.action,r.deliv,r.pwr,r.thm_before,r.thm_after,r.hull,r.comms,r.status].join(',')).join('\n');let b=new Blob([h+rows],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='smarta2.csv';a.click();}
+function render(){log.textContent=logs.slice(-20).map(r=>`${r.ts.slice(11,19)} ${r.action} PWR${r.pwr} THM${r.thm_before} HULL${r.hull} ${r.status}`).join('\n');}
+['pwr','thm','hull','comms'].forEach(id=>document.getElementById(id).addEventListener('input',getVals));getVals();render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+</script></body></html>
