@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Balancing Table</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;line-height:1.6}
+h1{font-size:28px}
+.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
+button{padding:12px 18px;border:0;border-radius:10px;background:#111;color:#fff;font-weight:700;margin-top:16px}
+.small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<h1>Community Balancing Table</h1>
+<p class="small">Gate-check is open: one small planting, one small check, no Babylon in a new body.</p>
+<div class="card">
+<label>What are you planting today? One small thing only.</label>
+<input id="planting" placeholder="e.g. Water the garden">
+<label>Does it need a carrier, fuel, a cup, a name, or secrecy?</label>
+<select id="needs"><option value="no">No - it is open</option><option value="yes">Yes - pause</option></select>
+<label>Can it be seen openly, with ledger clear?</label>
+<select id="open"><option value="yes">Yes</option><option value="no">No</option></select>
+<label>Does it bring peace or pressure?</label>
+<select id="peace"><option value="peace">Peace</option><option value="pressure">Pressure</option></select>
+<button onclick="check()">Run Gate-Check</button>
+<p id="result"></p>
+</div>
+<script>
+function check(){
+  var needs=document.getElementById('needs').value;
+  var open=document.getElementById('open').value;
+  var peace=document.getElementById('peace').value;
+  var planting=document.getElementById('planting').value || "your planting";
+  var r=document.getElementById('result');
+  if(needs==="yes" || open==="no" || peace==="pressure"){
+    r.textContent="Pause. "+planting+" does not pass the gate yet. Make it smaller, open, and peaceful.";
+  } else {
+    r.textContent="Pass. Plant "+planting+" openly. One small planting only.";
+  }
+}
+</script>
+<p class="small">No carrier today. No fuel today. No cup today. No secrecy today. No name today.</p>
+<p class="small"><a href="/">Back to Common HUD</a></p>
+</body>
+</html>
