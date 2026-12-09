@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI as Connector, Not Accountant — Pendo Initiative</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #b45309;
+      --border: #e7e5e4;
+      --maxw: 720px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.72;
+      font-size: 1.0625rem;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.9rem 1.25rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    .topbar-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .topbar a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: var(--maxw);
+      margin: 2.5rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+
+    .kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 1.5rem;
+    }
+
+    .meta {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.875rem;
+      color: var(--muted);
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      margin: 2.25rem 0 0.75rem;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0 0 1.2rem;
+    }
+
+    blockquote {
+      margin: 1.75rem 0;
+      padding: 0.25rem 0 0.25rem 1.25rem;
+      border-left: 3px solid var(--accent);
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .paper-footer {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .paper-footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="./">&larr; Back to Pendo Initiative</a>
+      <span>Working Paper</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="kicker">Pendo Initiative &bull; Working Paper</div>
+    <h1>AI as Connector, Not Accountant</h1>
+    <p class="subtitle">Why relational infrastructure—not ledger surveillance or scorekeeping—should guide how communities use intelligence tools.</p>
+    <div class="meta">
+      Pendo Initiative &middot; Radar-Safi &middot; Published at <code>irfglobe.github.io/pendo/paper.html</code>
+    </div>
+
+    <h2>1. The Accountant Trap</h2>
+    <p>
+      Most institutional deployments of artificial intelligence default to the posture of an accountant:
+      measuring compliance, tallying transactions, scoring risk, and reducing human context to
+      auditable columns. When systems are built around accounting, every interaction becomes a ledger
+      entry—and trust is replaced by verification.
+    </p>
+    <p>
+      In everyday community life, this framing creates friction early. People withhold nuance when
+      they feel graded, and local initiatives spend more energy defending metrics than building
+      shared capacity.
+    </p>
+
+    <h2>2. The Connector Alternative</h2>
+    <p>
+      Treating AI as a <em>connector</em> flips the priority. Instead of acting as a gatekeeper or
+      auditor, intelligence serves to surface patterns across people, places, and initiatives that
+      already care about the same problem—while keeping judgment and ownership with the humans involved.
+    </p>
+    <blockquote>
+      An accountant asks what can be proven and tallied; a connector asks who belongs in the same
+      conversation and what becomes possible when they meet.
+    </blockquote>
+
+    <h2>3. Implications for Pendo and Radar-Safi</h2>
+    <p>
+      Within the Pendo Initiative and Radar-Safi, this distinction shapes what we build and what we
+      refuse to build:
+    </p>
+    <p>
+      <strong>Context over reduction:</strong> Preserve local meaning rather than flattening every
+      signal into a single score.
+    </p>
+    <p>
+      <strong>Agency over automation:</strong> Use tooling to reduce search and coordination cost,
+      never to substitute for community decision-making.
+    </p>
+
+    <div class="paper-footer">
+      <span>Pendo Initiative &mdash; AI as Connector, Not Accountant</span>
+      <a href="paper.html" style="display:block;background:#ffe600;color:#0a0014;padding:16px;margin:12px 0;border-radius:14px;text-align:center;font-weight:800;text-decoration:none;">Read the Paper — AI as Connector, Not Accountant</a>
+      <a href="./">Return to Pendo home &rarr;</a>
+    </div>
+  </main>
+</body>
+</html>
