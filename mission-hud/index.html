@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Egeticha - From Litein to the Moon - Mission HUD</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#020617;color:#e2e8f0;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-weight:900}.logo span{color:#38bdf8}
+.badge{border:1px solid #38bdf8;color:#38bdf8;padding:6px 10px;border-radius:999px;font-size:12px}
+h1{font-size:28px;line-height:1.1}h1 span{color:#a5f3fc}
+.sub{color:#94a3b8;margin:10px 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:#0f172a;border:1px solid #1e293b;border-radius:16px;padding:16px}
+.card h2{font-size:16px;margin-bottom:8px}.card p{font-size:13px;color:#cbd5e1;line-height:1.5}
+.pill{display:inline-block;font-size:11px;padding:4px 8px;border-radius:999px;margin:6px 0;background:#164e63}
+.bar{height:10px;background:#1e293b;border-radius:999px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e)}
+.row{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8}
+.mission{margin-top:14px;background:linear-gradient(90deg,#0ea5e9,#22c55e);color:#020617;border-radius:16px;padding:16px}
+.mission b{font-size:18px}
+button{margin-top:10px;border:0;background:#020617;color:white;padding:10px 14px;border-radius:999px;font-weight:700}
+.feed{margin-top:10px;background:#020617;border-radius:10px;padding:10px;font-size:13px;line-height:1.5}
+.comic{margin:16px 0;background:#0f172a;border:1px solid #38bdf8;border-radius:16px;padding:16px}
+.comic img{width:100%;border-radius:12px;margin:12px 0}
+.comic p{font-size:13px;color:#cbd5e1;line-height:1.5;margin:8px 0}.comic h3{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">MISSION <span>HUD</span></div><div class="badge">● LIVE • HARMONIZED BY AI</div></div>
+<h1>From Every Parent To Every Child.<br><span>Always Better With AI.</span></h1>
+<p class="sub">Each child gets access to two feeds, harmonized globally by AI. Across generations, into eternity. Blessed are the pure in spirit.</p>
+<div class="comic">
+<span class="pill">EGETICHA • FROM LITEIN TO THE MOON • 2026 - 2076</span>
+<h2>One Picture Can Do Wonders</h2>
+<p>Egeticha stands in her surveyed field near Litein, notebook open, sensor in hand, under the big tree. She is the ground witness. Same thing, same time, same place, with honest uncertainty.</p>
+<h3>Page 1 - The Ground Witness</h3><img src="egeticha-page1.jpg" alt="Page 1" /><p>Four eyes in the sky: Landsat 9, Sentinel-1, SMAP, Thermal. She is not the satellite. She is the one true point on the ground.</p>
+<h3>Page 2 - Ground and Sky</h3><img src="egeticha-page2.jpg" alt="Page 2" /><p>One hand in the earth, one hand to the sky. Same thing, same time, same place.</p>
+<h3>Page 3 - Sokoro, Year 2076</h3><img src="egeticha-page3.jpg" alt="Page 3" /><p>Egeticha is now Sokoro. She hands the same bag to her grandchild. Self-improvement and cosmic expansion grow from the same tree.</p>
+<h3>Page 4 - Lunar Greenhouse</h3><img src="egeticha-page4.jpg" alt="Page 4" /><p>Parent Feed: Blessed are the pure in spirit. Growth Good. 7 Sprouts. Love from the Moon.</p>
+<h3>Page 5 - The Global Feed</h3><img src="egeticha-page5.jpg" alt="Page 5" /><p>The whole village gathers under the tree. The Moon speaks back. One message. One tree. One sky.</p>
+<h3>Page 6 - Seeds Return Home</h3><img src="egeticha-page6.jpg" alt="Page 6" /><p>From Earth to the Moon, and back to Earth, the story continues in every seed. For every generation. For every sky.</p>
+<p><b>Gate-check:</b> If it needs secrecy to work, if it needs you to be the carrier, if it needs fuel or a cup to keep it alive, that is Babylon in a new body. What is true does not need hiding to survive.</p>
+</div>
+<div class="grid">
+<div class="card"><span class="pill">FEED 01 • PARENT</span><h2>Parent Feed</h2><p>Love, guidance, faith, and wisdom from home.</p><div class="feed" id="parentFeed">Loading...</div><button onclick="nextParent()">Next Guidance →</button></div>
+<div class="card"><span class="pill">FEED 02 • GLOBAL</span><h2>Global Feed</h2><p>Mission, knowledge, and AI manufacturing from around the world.</p><div class="feed" id="globalFeed">Loading...</div><button onclick="nextGlobal()">Next Global Update →</button></div>
+<div class="row"><span>MECH / HARDWARE</span><span id="mechVal">76%</span></div><div class="bar"><div class="fill" id="mechBar" style="width:76%"></div></div><button onclick="improve()">Improve Version +1</button></div>
+<div class="card"><h2>Harmony Status</h2><p>Two feeds. One harmony. One mission.</p><div class="row"><span>Harmonization</span><span>98%</span></div><div class="bar"><div class="fill" style="width:98%"></div></div><p style="margin-top:10px">Version: <b id="version">v2.0</b> - Generation: <b>Next</b></p></div>
+</div>
+<div class="mission"><b>Two feeds. One harmony. One mission.</b><br>From my son, to the nations, to eternity, always better with AI.</div>
+<script>
+const parentMsgs=["You are loved. You are guided. Walk in faith today.","One step at a time. Wisdom grows every day.","Be kind, be brave, be faithful. Your mission matters."];
+const globalMsgs=["Global Mission: AI factories now improving logic + mech together.","Global Update: New version learns from every parent and every child.","Global Harmony: Knowledge shared across nations, generations, eternity."];
+let p=0,g=0,ver=2.0,logic=82,mech=76;
+function nextParent(){p=(p+1)%parentMsgs.length;document.getElementById('parentFeed').textContent=parentMsgs[p];}
+function nextGlobal(){g=(g+1)%globalMsgs.length;document.getElementById('globalFeed').textContent=globalMsgs[g];}
+function improve(){ver=(ver+0.1).toFixed(1);logic=Math.min(99,logic+2);mech=Math.min(99,mech+2);document.getElementById('version').textContent='v'+ver;document.getElementById('logicVal').textContent=logic+'%';document.getElementById('mechVal').textContent=mech+'%';document.getElementById('logicBar').style.width=logic+'%';document.getElementById('mechBar').style.width=mech+'%';}
+document.getElementById('parentFeed').textContent=parentMsgs[0];
+document.getElementById('globalFeed').textContent=globalMsgs[0];
+</script>
+</body>
+</html>
