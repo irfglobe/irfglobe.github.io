@@ -1,0 +1,72 @@
+<!-- Virtual Astronaut - Chimbago LOW GRAPHICS | AGPL-3.0 | Made in Africa With Love -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIMBAGO LOW - Ground View</title>
+<style>
+body{margin:0;font-family:system-ui;background:#0a0f0a;color:#e8ffe8}
+#wrap{max-width:900px;margin:auto;padding:10px}
+canvas{width:100%;background:#1a2f1a;border:2px solid #22c55e;border-radius:10px;display:block}
+button{padding:11px;margin:3px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.up{background:#22c55e}.down{background:#f59e0b}.lr{background:#38bdf8}.stop{background:#ef4444;color:#fff}.home{background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center;max-width:320px}
+#log{background:#000;color:#7CFC00;padding:8px;border-radius:8px;height:90px;overflow:auto;font-family:monospace;font-size:11px}
+.badge{background:#14532d;padding:4px 8px;border-radius:20px;font-size:11px}
+</style></head><body><div id="wrap">
+<span class="badge">🌍 LOW GRAPHICS MODE — Made in Chimbago, Watamu, Kenya, Africa — With Love | AGPL-3.0 | Works Offline / Low Data</span>
+<h2 style="margin:6px 0">CHIMBAGO DRONE — LOW GRAPHICS + GROUND VIEW</h2>
+<p>🔋 <b id="bat">100%</b> | 🧠 <b id="conf">100%</b> | ⬆️ Alt <b id="alt">0m</b> | 📍 <span id="pos">-3.3480, 40.0150</span> | 🛡️ <b id="gate">GATE OPEN</b></p>
+<p style="font-size:12px;margin:0">TOP: Map from above &nbsp;|&nbsp; BOTTOM: What the drone sees on the ground</p>
+<canvas id="map" width="900" height="280"></canvas>
+<canvas id="ground" width="900" height="180"></canvas>
+<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+<button class="up" onclick="takeoff()">🚁 TAKEOFF</button>
+<button class="stop" onclick="land()">🛬 LAND / HOLD</button>
+<button class="home" onclick="rth()">🏠 RETURN HOME</button>
+<button style="background:#facc15" onclick="camMode=(camMode+1)%2;draw()">🎥 SWITCH GROUND VIEW</button>
+</div>
+<div class="grid" style="margin-top:8px">
+<div></div><button class="up" onclick="move(0,-1)">▲ FORWARD<br>W</button><div></div>
+<button class="lr" onclick="move(-1,0)">◀ LEFT<br>A</button><button class="stop" onclick="hover()">⏸ HOVER</button><button class="lr" onclick="move(1,0)">▶ RIGHT<br>D</button>
+<div></div><button class="down" onclick="move(0,1)">▼ BACK<br>S</button><div></div>
+</div>
+<div style="margin-top:6px"><button class="up" onclick="altUp()">⬆ ALT +10m (R)</button><button class="down" onclick="altDown()">⬇ ALT -10m (F)</button><button onclick="yaw(-15)">↺ YAW LEFT (Q)</button><button onclick="yaw(15)">↻ YAW RIGHT (E)</button></div>
+<div id="log"></div>
+<p style="font-size:11px;opacity:.8">Keyboard: W A S D Fly • Q/E Yaw • R/F Alt • Space Hover • H Home<br>Mirra guards. Minto calculates. Nuru decides. Champion's Law: Love Does Not Switch. Ubuntu: I am because we are.</p>
+</div>
+<script>
+let x=450,y=140,alt=0,heading=0,bat=100,conf=100,airborne=false,camMode=0;
+let LM=[{x:120,y:80,n:'MOSQUE 🕌'},{x:700,y:70,n:'CHURCH ⛪'},{x:450,y:60,n:'SCHOOL 🏫'},{x:300,y:200,n:'MARKET 🛒'},{x:650,y:210,n:'BEACH 🏖️'},{x:450,y:140,n:'HOME 🏠'}];
+let trail=[];
+function log(m){let l=document.getElementById('log');l.innerHTML+='> '+m+'<br>';l.scrollTop=l.scrollHeight}
+function upd(){document.getElementById('bat').innerText=Math.round(bat)+'%';document.getElementById('conf').innerText=Math.round(conf)+'%';document.getElementById('alt').innerText=alt+'m';let lat=(-3.348+(140-y)*0.00004).toFixed(5);let lng=(40.015+(x-450)*0.00004).toFixed(5);document.getElementById('pos').innerText=lat+', '+lng;let g=(bat<=35||conf<=35)?'HUMAN GATE — PAUSED':'GATE OPEN';document.getElementById('gate').innerText=g;document.getElementById('gate').style.color=(bat<=35||conf<=35)?'red':'#22c55e'}
+function draw(){
+let c=document.getElementById('map').getContext('2d');c.fillStyle='#1a2f1a';c.fillRect(0,0,900,280);c.strokeStyle='#2d5a2d';for(let i=0;i<900;i+=50){c.beginPath();c.moveTo(i,0);c.lineTo(i,280);c.stroke()}for(let i=0;i<280;i+=50){c.beginPath();c.moveTo(0,i);c.lineTo(900,i);c.stroke()}
+c.fillStyle='#8b5a2b';c.fillRect(0,130,900,20);c.fillStyle='#fff';c.font='11px monospace';c.fillText('MAIN ROAD — CHIMBAGO',10,125);
+c.strokeStyle='#22c55e';c.lineWidth=2;c.beginPath();c.moveTo(450,140);trail.forEach(p=>c.lineTo(p[0],p[1]));c.stroke();
+LM.forEach(l=>{c.fillStyle='#facc15';c.fillRect(l.x-8,l.y-8,16,16);c.fillStyle='#fff';c.font='bold 11px sans-serif';c.fillText(l.n,l.x-25,l.y-18)});
+c.fillStyle='#facc15';c.beginPath();c.arc(x,y,12,0,7);c.fill();c.fillStyle='#000';c.font='bold 14px sans-serif';c.fillText('✈',x-7,y+5);c.fillStyle='#fff';c.font='bold 12px sans-serif';c.fillText('DRONE Alt '+alt+'m Hdg '+heading+'°',x+16,y-10);
+// GROUND VIEW - what drone sees
+let g=document.getElementById('ground').getContext('2d');g.fillStyle='#87CEEB';g.fillRect(0,0,900,110);g.fillStyle='#3a7d2c';g.fillRect(0,110,900,70);
+g.fillStyle='#fff';g.font='bold 13px sans-serif';g.fillText(camMode==0?'👁️ GROUND VIEW — Pilot eyes from drone (Forward)':'👁️ GROUND VIEW — Looking down (Top-Down)',10,20);
+g.fillStyle='#000';g.font='11px monospace';g.fillText('Alt '+alt+'m | Heading '+heading+'° | Battery '+Math.round(bat)+'% | You are over: '+nearest(),10,38);
+if(camMode==0){ // forward view
+let near=nearestObj();g.fillStyle='#8b5a2b';g.fillRect(350,110,200,70);g.fillStyle='#654321';g.fillRect(400,60,100,60);g.fillStyle='#fff';g.fillRect(430,80,40,40);g.fillStyle='#facc15';g.font='bold 12px sans-serif';g.fillText(near,390,55);
+g.fillStyle='#228B22';g.beginPath();g.arc(150,100,30,0,7);g.fill();g.beginPath();g.arc(750,90,35,0,7);g.fill();
+g.fillStyle='#fff';g.font='11px sans-serif';g.fillText('🌴 Palm',120,140);g.fillText('🌴 Palm',720,130);g.fillText('🛤️ Road ahead',420,175);
+} else { // top-down ground
+g.fillStyle='rgba(255,255,255,0.7)';g.beginPath();g.arc(450,120,alt+20,0,7);g.fill();g.fillStyle='#000';g.font='bold 12px sans-serif';g.fillText('◉ DRONE SHADOW — Alt '+alt+'m — Circle grows as you climb',300,165);
+}
+g.fillStyle='#22c55e';g.fillRect(0,178,900,2);
+}
+function nearest(){let best='Chimbago';let bd=1e9;LM.forEach(l=>{let d=Math.hypot(l.x-x,l.y-y);if(d<bd){bd=d;best=l.n}});return best}
+function nearestObj(){return nearest()}
+function takeoff(){if(airborne)return;airborne=true;alt=20;bat-=2;log('🚁 TAKEOFF — Low Graphics Mode. Still real logic.');upd();draw()}
+function land(){airborne=false;alt=0;log('🛬 LAND / HOLD — Safe.');upd();draw()}
+function hover(){log('⏸ HOVER — Holding.');}
+function move(dx,dy){if(!airborne){log('⚠️ Takeoff first!');return}if(bat<=35||conf<=35){log('🛑 HUMAN GATE 35% — HOLD or RETURN. Sacrifice mapping, save drone.');return}let s=18;x=Math.max(20,Math.min(880,x+dx*s));y=Math.max(20,Math.min(260,y+dy*s));trail.push([x,y]);if(trail.length>150)trail.shift();bat-=1.5;conf-=1;log('✈️ Fly → '+nearest()+' Bat '+Math.round(bat)+'%');upd();draw()}
+function yaw(a){heading=(heading+a+360)%360;log('🧭 Yaw → '+heading+'°');upd();draw()}
+function altUp(){if(!airborne)return;alt+=10;bat-=1;log('⬆ Alt '+alt+'m — Ground view widens');upd();draw()}
+function altDown(){if(!airborne)return;alt=Math.max(0,alt-10);log('⬇ Alt '+alt+'m');upd();draw()}
+function rth(){x=450;y=140;alt=0;airborne=false;trail=[];log('🏠 RETURN HOME — Chimbago. Love Does Not Switch.');upd();draw()}
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k=='w')move(0,-1);if(k=='s')move(0,1);if(k=='a')move(-1,0);if(k=='d')move(1,0);if(k=='q')yaw(-15);if(k=='e')yaw(15);if(k=='r')altUp();if(k=='f')altDown();if(k==' ')hover();if(k=='h')rth()});
+upd();draw();log('LOW GRAPHICS loaded — No tiles, no 3D, no data burn. Ours. Made in Africa With Love.');
+</script></body></html>
