@@ -1,0 +1,49 @@
+<!-- Virtual Astronaut - Chimbago 3D | AGPL-3.0 | Made in Africa With Love | Ubuntu: I am because we are -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIMBAGO 3D - Made in Africa With Love</title>
+<script src="https://unpkg.com/maplibre-gl@4.5.0/dist/maplibre-gl.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.5.0/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+body{margin:0;font-family:system-ui;background:#0a0f0a;color:#e8ffe8}
+#map{width:100vw;height:78vh}
+#hud{padding:12px}
+button{padding:10px 14px;margin:4px;border:0;border-radius:10px;font-weight:800;cursor:pointer}
+.b1{background:#22c55e}.b2{background:#f59e0b}.b3{background:#ef4444;color:#fff}.b4{background:#38bdf8}
+.badge{display:inline-block;background:#14532d;padding:4px 10px;border-radius:20px;font-size:12px}
+#log{background:#000;color:#7CFC00;padding:10px;border-radius:10px;height:90px;overflow:auto;font-family:monospace;font-size:12px}
+</style></head><body>
+<div id="map"></div>
+<div id="hud">
+<span class="badge">🌍 Made in Chimbago, Watamu, Kenya, Africa — With Love | Open Source AGPL-3.0 | No Google Key</span>
+<h2 style="margin:6px 0">CHIMBAGO DRONE 3D — NURU</h2>
+<div>🔋 Battery: <b id="bat">100%</b> | 🧠 Confidence: <b id="conf">100%</b> | 📍 <span id="pos">Chimbago</span> | 🛡️ Gate: <b id="gate">OPEN</b></div>
+<button class="b1" onclick="startFlight()">▶ LONG FLIGHT — 3D</button>
+<button class="b2" onclick="hold()">⏸ HOLD</button>
+<button class="b3" onclick="rth()">🏠 RETURN HOME</button>
+<button class="b4" onclick="reset()">↺ RESET</button>
+<div id="log"></div>
+<p style="font-size:12px;opacity:.8">Mirra guards. Minto calculates. Nuru decides. Hold. Let Go. Return. Teach.<br>Champion's Law: Love Does Not Switch. Sacrifice mapping, save drone. Ubuntu: I am because we are.</p>
+</div>
+<script>
+const HOME=[40.015,-3.348];
+const ROUTE=[[40.015,-3.348],[40.018,-3.350],[40.022,-3.347],[40.025,-3.352],[40.020,-3.356],[40.015,-3.348]];
+const map=new maplibregl.Map({container:'map',style:'https://demotiles.maplibre.org/tiles/tiles.json',center:HOME,zoom:14.5,pitch:60,bearing:-20,hash:false});
+map.addControl(new maplibregl.NavigationControl());
+map.on('load',()=>{
+map.addSource('terrain-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:15});
+map.setTerrain({source:'terrain-dem',exaggeration:1.5});
+map.addSource('route',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:ROUTE}}});
+map.addLayer({id:'route-line',type:'line',source:'route',paint:{'line-color':'#22c55e','line-width':4}});
+map.addSource('drone',{type:'geojson',data:{type:'Feature',geometry:{type:'Point',coordinates:HOME}}});
+map.addLayer({id:'drone',type:'circle',source:'drone',paint:{'circle-radius':12,'circle-color':'#facc15','circle-stroke-width':3,'circle-stroke-color':'#000'}});
+});
+let i=0,bat=100,conf=100,flying=false,timer=null,holding=false;
+function log(m){let l=document.getElementById('log');l.innerHTML+='> '+m+'<br>';l.scrollTop=l.scrollHeight}
+function upd(){document.getElementById('bat').innerText=Math.round(bat)+'%';document.getElementById('conf').innerText=Math.round(conf)+'%';document.getElementById('gate').innerText=(bat<=35||conf<=35)?'HUMAN GATE — PAUSED':'OPEN';document.getElementById('gate').style.color=(bat<=35||conf<=35)?'red':'#22c55e'}
+function startFlight(){if(flying)return;flying=true;holding=false;log('NURU: LONG FLIGHT started from Chimbago. Open Source Earth. No Google.');timer=setInterval(step,900)}
+function step(){if(holding)return;i=(i+1)%ROUTE.length;let p=ROUTE[i];map.getSource('drone').setData({type:'Feature',geometry:{type:'Point',coordinates:p}});map.flyTo({center:p,speed:0.4});bat-=4;conf-=3;document.getElementById('pos').innerText=p[1].toFixed(4)+','+p[0].toFixed(4);upd();log('Waypoint '+(i+1)+' Bat '+Math.round(bat)+'% Conf '+Math.round(conf)+'%');if(bat<=35||conf<=35){log('🛑 HUMAN GATE 35% — HOLD. Champion: Sacrifice mapping, save drone.');holding=true;clearInterval(timer);flying=false}}
+function hold(){holding=true;clearInterval(timer);flying=false;log('HOLD — Mirra guards. Drone hovering.');upd()}
+function rth(){clearInterval(timer);flying=false;holding=false;map.getSource('drone').setData({type:'Feature',geometry:{type:'Point',coordinates:HOME}});map.flyTo({center:HOME,zoom:14.5});bat=Math.max(bat,20);log('🏠 RETURN HOME — Chimbago (-3.348, 40.015). Love Does Not Switch.');upd()}
+function reset(){clearInterval(timer);flying=false;holding=false;i=0;bat=100;conf=100;upd();log('RESET — Ready for next mission. Made in Africa With Love.')}
+upd();log('3D Earth loaded — OpenStreetMap + Terrarium terrain. No API key. Ours.');
+</script></body></html>
