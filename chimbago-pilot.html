@@ -1,0 +1,75 @@
+<!-- Virtual Astronaut - Chimbago Pilot Console | AGPL-3.0 | Made in Africa With Love -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIMBAGO PILOT CONSOLE - Virtual Pilot</title>
+<script src="https://unpkg.com/maplibre-gl@4.5.0/dist/maplibre-gl.js"></script>
+<link href="https://unpkg.com/maplibre-gl@4.5.0/dist/maplibre-gl.css" rel="stylesheet">
+<style>
+body{margin:0;font-family:system-ui;background:#0a0f0a;color:#e8ffe8;display:flex;flex-direction:column;height:100vh}
+#top{display:flex;flex:1;min-height:0}
+#map{flex:2}
+#console{flex:1;background:#111827;padding:12px;overflow:auto;border-left:3px solid #22c55e;min-width:280px}
+button{padding:12px;margin:3px;border:0;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;text-align:center}
+.up{background:#22c55e}.down{background:#f59e0b}.left{background:#38bdf8}.right{background:#38bdf8}.yaw{background:#a78bfa}.stop{background:#ef4444;color:#fff}.home{background:#fff;color:#000}
+input[type=range]{width:100%}
+#log{background:#000;color:#7CFC00;padding:8px;border-radius:8px;height:110px;overflow:auto;font-family:monospace;font-size:11px}
+.badge{background:#14532d;padding:4px 8px;border-radius:20px;font-size:11px;display:inline-block}
+.kbd{font-size:11px;opacity:.7}
+</style></head><body>
+<div style="padding:8px 12px;background:#052e16"><b>🌍 CHIMBAGO PILOT CONSOLE</b> <span class="badge">Made in Chimbago, Watamu, Kenya, Africa — With Love | AGPL-3.0 | No Google Key</span></div>
+<div id="top"><div id="map"></div>
+<div id="console">
+<h3 style="margin:0">🧑🏾‍✈️ VIRTUAL PILOT</h3>
+<p style="margin:4px 0;font-size:13px">🔋 <b id="bat">100%</b> | 🧠 <b id="conf">100%</b> | ⬆️ Alt <b id="alt">0m</b><br>📍 <span id="pos">-3.3480, 40.0150</span><br>🧭 Heading <b id="hdg">0°</b> | 🛡️ <b id="gate">GATE OPEN</b></p>
+<button class="up" style="width:100%" onclick="takeoff()">🚁 TAKEOFF</button>
+<button class="stop" style="width:100%" onclick="land()">🛬 LAND / HOLD</button>
+<label>THROTTLE / SPEED</label><input type="range" id="speed" min="1" max="5" value="2" oninput="SPEED=this.value">
+<div class="grid">
+<div></div><button class="up" onclick="move(1,0)">▲<br>FORWARD<br><span class="kbd">W / ↑</span></button><div></div>
+<button class="left" onclick="move(0,-1)">◀ LEFT<br><span class="kbd">A / ←</span></button>
+<button class="stop" onclick="hover()">⏸<br>HOVER</button>
+<button class="right" onclick="move(0,1)">▶ RIGHT<br><span class="kbd">D / →</span></button>
+<div></div><button class="down" onclick="move(-1,0)">▼<br>BACK<br><span class="kbd">S / ↓</span></button><div></div>
+</div>
+<div style="display:flex;gap:4px;margin-top:6px">
+<button class="yaw" style="flex:1" onclick="yaw(-15)">↺ YAW LEFT<br><span class="kbd">Q</span></button>
+<button class="yaw" style="flex:1" onclick="yaw(15)">↻ YAW RIGHT<br><span class="kbd">E</span></button>
+</div>
+<div style="display:flex;gap:4px">
+<button class="up" style="flex:1" onclick="altUp()">⬆ ALT +10m<br><span class="kbd">R</span></button>
+<button class="down" style="flex:1" onclick="altDown()">⬇ ALT -10m<br><span class="kbd">F</span></button>
+</div>
+<div style="display:flex;gap:4px">
+<button class="home" style="flex:1" onclick="rth()">🏠 RETURN HOME</button>
+<button style="flex:1;background:#facc15" onclick="cam()">🎥 CAMERA<br>FOLLOW / TOP</button>
+</div>
+<p class="kbd">Keyboard: W A S D = Fly • Q/E = Yaw • R/F = Alt • Space = Hover • H = Return Home<br>Champion's Law: Love Does Not Switch. Sacrifice mapping, save drone.</p>
+<div id="log"></div>
+</div></div>
+<script>
+const HOME=[40.015,-3.348];let pos=[...HOME],alt=0,heading=0,bat=100,conf=100,airborne=false,camMode=0,SPEED=2;
+const map=new maplibregl.Map({container:'map',style:'https://demotiles.maplibre.org/tiles/tiles.json',center:HOME,zoom:15,pitch:60,bearing:0});
+map.addControl(new maplibregl.NavigationControl());
+map.on('load',()=>{map.addSource('terrain-dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],tileSize:256,encoding:'terrarium',maxzoom:15});map.setTerrain({source:'terrain-dem',exaggeration:1.5});
+map.addSource('drone',{type:'geojson',data:{type:'Feature',geometry:{type:'Point',coordinates:pos}}});
+map.addLayer({id:'drone',type:'circle',source:'drone',paint:{'circle-radius':14,'circle-color':'#facc15','circle-stroke-width':3,'circle-stroke-color':'#000'}});
+map.addSource('trail',{type:'geojson',data:{type:'Feature',geometry:{type:'LineString',coordinates:[pos]}}});
+map.addLayer({id:'trail',type:'line',source:'trail',paint:{'line-color':'#22c55e','line-width':3}});
+});
+let trail=[pos];
+function log(m){let l=document.getElementById('log');l.innerHTML+='> '+m+'<br>';l.scrollTop=l.scrollHeight}
+function upd(){document.getElementById('bat').innerText=Math.round(bat)+'%';document.getElementById('conf').innerText=Math.round(conf)+'%';document.getElementById('alt').innerText=alt+'m';document.getElementById('pos').innerText=pos[1].toFixed(5)+', '+pos[0].toFixed(5);document.getElementById('hdg').innerText=heading+'°';let g=(bat<=35||conf<=35)?'HUMAN GATE — PAUSED':'GATE OPEN';document.getElementById('gate').innerText=g;document.getElementById('gate').style.color=(bat<=35||conf<=35)?'red':'#22c55e'}
+function sync(){if(!map.getSource('drone'))return;map.getSource('drone').setData({type:'Feature',geometry:{type:'Point',coordinates:pos}});trail.push([...pos]);if(trail.length>200)trail.shift();map.getSource('trail').setData({type:'Feature',geometry:{type:'LineString',coordinates:trail}});if(camMode==0)map.flyTo({center:pos,bearing:heading,pitch:60,speed:0.6});}
+function checkGate(){if(bat<=35||conf<=35){log('🛑 HUMAN GATE 35% — Pilot must decide: HOLD or RETURN. Champion: Sacrifice mapping, save drone.');return true}return false}
+function takeoff(){if(airborne)return;airborne=true;alt=20;bat-=2;log('🚁 TAKEOFF — Chimbago. Mirra guards. Minto calculates. Nuru decides.');upd();sync()}
+function land(){airborne=false;alt=0;log('🛬 LAND / HOLD — Drone on ground. Safe.');upd()}
+function hover(){log('⏸ HOVER — Holding position.');upd()}
+function move(f,s){if(!airborne){log('⚠️ Takeoff first!');return}if(checkGate())return;let d=0.00018*SPEED;let rad=heading*Math.PI/180;let dx=(Math.sin(rad)*f+Math.cos(rad)*s)*d;let dy=(Math.cos(rad)*f-Math.sin(rad)*s)*d;pos[0]+=dx;pos[1]+=dy;bat-=0.8*SPEED;conf-=0.5;log('✈️ Fly F:'+f+' S:'+s+' → '+pos[1].toFixed(5)+','+pos[0].toFixed(5)+' Bat '+Math.round(bat)+'%');upd();sync()}
+function yaw(a){heading=(heading+a+360)%360;log('🧭 Yaw → '+heading+'°');upd();sync()}
+function altUp(){if(!airborne)return;alt+=10;bat-=1;log('⬆ Alt '+alt+'m');upd()}
+function altDown(){if(!airborne)return;alt=Math.max(0,alt-10);log('⬇ Alt '+alt+'m');upd()}
+function rth(){pos=[...HOME];alt=0;airborne=false;log('🏠 RETURN HOME — Chimbago (-3.348, 40.015). Love Does Not Switch.');upd();sync()}
+function cam(){camMode=(camMode+1)%2;if(camMode==1)map.flyTo({center:pos,pitch:0,bearing:0,zoom:15});else map.flyTo({center:pos,pitch:60,bearing:heading});log('🎥 Camera: '+(camMode==1?'TOP VIEW':'FOLLOW PILOT'))}
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k=='w'||k=='arrowup')move(1,0);if(k=='s'||k=='arrowdown')move(-1,0);if(k=='a'||k=='arrowleft')move(0,-1);if(k=='d'||k=='arrowright')move(0,1);if(k=='q')yaw(-15);if(k=='e')yaw(15);if(k=='r')altUp();if(k=='f')altDown();if(k==' ')hover();if(k=='h')rth();});
+upd();log('Pilot Console ready. Open Source Earth. No Google Key. Made in Africa With Love.');
+</script></body></html>
