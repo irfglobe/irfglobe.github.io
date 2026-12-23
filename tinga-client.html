@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ting'a Food Security • ACSKE</title>
+<style>body{background:#0a0014;color:#fff;font-family:system-ui;padding:20px;max-width:720px;margin:auto}
+h1{color:#ffe600}.live{color:#00ff88;font-weight:800}
+label{display:block;margin:14px 0 6px;color:#ffe600}
+input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #7b2cbf;background:#1a0033;color:#fff;box-sizing:border-box}
+button{width:100%;padding:16px;margin:12px 0;border-radius:14px;border:0;background:#7b2cbf;color:#fff;font-weight:800}
+.card{background:#1a0033;border:1px solid #7b2cbf;padding:16px;border-radius:14px;margin:12px 0}
+footer{color:#7b2cbf;text-align:center;margin-top:20px}</style></head><body>
+<p>ACSKE • Advanced Cognitive Systems & Kinetic Energy</p>
+<h1>Ting'a: Human Food Security First</h1>
+<p class="live">● Tea leaf loses value fast. Shoulders must not break.</p>
+<div class="card">Gianchore • Kebirigo • Sasini • Mogeni<br>Buffered sensors + predictive algorithm + pooled AI tuktuk carry, holding to community centre.</div>
+<form id="f">
+<label>I am</label><select name="role"><option>Farmer / Grower</option><option>Offspring / Investor</option><option>Elected Representative</option><option>Factory</option></select>
+<label>Name</label><input name="name" required>
+<label>Phone / WhatsApp</label><input name="phone" required>
+<label>Community centre / Village</label><input name="centre" placeholder="Ting'a, ...">
+<label>Factory</label><select name="factory"><option>Gianchore</option><option>Kebirigo</option><option>Sasini</option><option>Mogeni</option><option>None / Food only</option></select>
+<label>Distance to buying centre, who carries basket?</label><textarea name="carry"></textarea>
+<label>Pluck time to centre time, leaf downgrade?</label><textarea name="freshness"></textarea>
+<label>Food crops beside tea, biggest food threat?</label><textarea name="food"></textarea>
+<label>Would you use pooled tuktuk? Fair fee per kilo?</label><textarea name="tuktuk"></textarea>
+<button type="submit">Save Buffered Answer</button>
+</form>
+<button onclick="send()">Send via WhatsApp / Copy</button>
+<p id="out"></p>
+<footer>Minto runs. Mirra reveals. Commitment holds.<br>IRFglobe • 2026</footer>
+<script>
+const f=document.getElementById('f'),out=document.getElementById('out');
+f.onsubmit=e=>{e.preventDefault();let d=Object.fromEntries(new FormData(f));d.time=new Date().toISOString();
+let a=JSON.parse(localStorage.getItem('tinga')||'[]');a.push(d);localStorage.setItem('tinga',JSON.stringify(a));
+out.textContent='Saved buffered: '+a.length+' answer(s) on this phone.'};
+function send(){let a=localStorage.getItem('tinga')||'[]';navigator.clipboard?.writeText(a);
+out.textContent='Copied JSON. Paste in WhatsApp to ACSKE. '+a}
+</script></body></html>
