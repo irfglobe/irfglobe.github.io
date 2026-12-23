@@ -1,0 +1,85 @@
+<!-- Virtual Astronaut - Chimbago TukTuk HUD | AGPL-3.0 | Made in Africa With Love -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHIMBAGO TUKTUK HUD - Operator</title>
+<style>
+body{margin:0;font-family:system-ui;background:#0a0f0a;color:#e8ffe8}
+#wrap{max-width:900px;margin:auto;padding:10px}
+.badge{background:#14532d;padding:4px 8px;border-radius:20px;font-size:11px;display:inline-block}
+.hud{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}
+.box{background:#111827;border:2px solid #22c55e;border-radius:14px;padding:12px;text-align:center}
+.big{font-size:42px;font-weight:900;line-height:1}
+.label{font-size:11px;opacity:.8;letter-spacing:1px}
+canvas{width:100%;background:#1a2f1a;border:2px solid #22c55e;border-radius:10px;display:block}
+button{padding:12px;margin:3px;border:0;border-radius:12px;font-weight:800;cursor:pointer;font-size:15px}
+.go{background:#22c55e}.stop{background:#ef4444;color:#fff}.warn{background:#f59e0b}.blue{background:#38bdf8}.home{background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;max-width:360px;text-align:center}
+#log{background:#000;color:#7CFC00;padding:8px;border-radius:8px;height:90px;overflow:auto;font-family:monospace;font-size:11px}
+select,input{padding:10px;border-radius:10px;font-size:15px;width:100%}
+</style></head><body><div id="wrap">
+<span class="badge">🛺 TUKTUK HUD — Made in Chimbago, Watamu, Kenya, Africa — With Love | AGPL-3.0 | Low Graphics / Offline</span>
+<h2 style="margin:6px 0">CHIMBAGO TUKTUK — OPERATOR HUD</h2>
+
+<div class="hud">
+<div class="box"><div class="label">SPEED</div><div class="big" id="speed">0</div><div>km/h</div></div>
+<div class="box"><div class="label">NEXT STOP</div><div class="big" style="font-size:22px" id="next">MARKET</div><div id="dist">800m</div></div>
+<div class="box"><div class="label">FARE</div><div class="big" style="font-size:28px">KSh <span id="fare">0</span></div><div id="pax">0 passengers</div></div>
+<div class="box"><div class="label">FUEL / BATTERY</div><div class="big" style="font-size:28px" id="fuel">100%</div><div>⛽</div></div>
+<div class="box"><div class="label">CONFIDENCE / SAFETY</div><div class="big" style="font-size:28px" id="conf">100%</div><div id="gate">GATE OPEN</div></div>
+<div class="box"><div class="label">TRIP</div><div class="big" style="font-size:28px" id="trip">0.0 km</div><div id="time">00:00</div></div>
+</div>
+
+<canvas id="map" width="900" height="240"></canvas>
+<p style="font-size:12px;margin:4px 0">Road view: You are the yellow tuktuk. Green = route. Stops: Home → Mosque → Market → School → Church → Beach</p>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<div><label>FROM</label><select id="from"><option>HOME</option><option>MOSQUE</option><option>MARKET</option><option>SCHOOL</option><option>CHURCH</option><option>BEACH</option></select></div>
+<div><label>TO</label><select id="to"><option>MARKET</option><option>HOME</option><option>MOSQUE</option><option>SCHOOL</option><option>CHURCH</option><option>BEACH</option></select></div>
+</div>
+<div style="display:flex;gap:4px;margin-top:6px">
+<button class="blue" style="flex:1" onclick="paxChange(-1)">➖ PASSENGER</button>
+<button class="go" style="flex:1" onclick="paxChange(1)">➕ PASSENGER</button>
+<button class="warn" style="flex:1" onclick="calcFare()">💰 CALC FARE</button>
+</div>
+
+<div style="display:flex;gap:4px;margin-top:6px">
+<button class="go" style="flex:1" onclick="startTrip()">▶ START TRIP</button>
+<button class="stop" style="flex:1" onclick="stopTrip()">⏸ STOP / HOLD</button>
+<button class="home" style="flex:1" onclick="arrive()">✅ ARRIVED</button>
+</div>
+
+<div class="grid" style="margin-top:8px">
+<div></div><button class="go" onclick="drive(0,-1)">▲ FORWARD<br>W</button><div></div>
+<button class="blue" onclick="drive(-1,0)">◀ LEFT<br>A</button><button class="stop" onclick="brake()">🛑 BRAKE</button><button class="blue" onclick="drive(1,0)">▶ RIGHT<br>D</button>
+<div></div><button class="warn" onclick="drive(0,1)">▼ BACK<br>S</button><div></div>
+</div>
+<div><button class="warn" onclick="speedChange(10)">⬆ SPEED +10</button><button onclick="speedChange(-10)">⬇ SPEED -10</button><button onclick="horn()">📣 HORN</button><button onclick="reset()">↺ RESET DAY</button></div>
+
+<div id="log"></div>
+<p style="font-size:11px;opacity:.8">Keyboard: W A S D Drive • Space Brake • H Horn • Enter Start<br>Mirra guards passengers. Minto calculates fare + fuel. Nuru decides: HOLD. LET GO. RETURN. TEACH.<br>Champion's Law: Love Does Not Switch. Sacrifice trip, save passengers. Ubuntu: I am because we are.</p>
+</div>
+<script>
+let x=120,y=120,speed=0,fuel=100,conf=100,pax=0,fare=0,tripKm=0,driving=false,seconds=0,timer=null;
+let STOPS=[{x:120,y:120,n:'HOME 🏠'},{x:280,y:80,n:'MOSQUE 🕌'},{x:450,y:120,n:'MARKET 🛒'},{x:600,y:80,n:'SCHOOL 🏫'},{x:720,y:140,n:'CHURCH ⛪'},{x:830,y:100,n:'BEACH 🏖️'}];
+let trail=[];
+const PRICES={'HOME-MARKET':50,'HOME-BEACH':100,'HOME-SCHOOL':70,'HOME-MOSQUE':40,'HOME-CHURCH':80,'MARKET-BEACH':80,'MARKET-SCHOOL':50,'MOSQUE-MARKET':40,'SCHOOL-BEACH':60,'CHURCH-BEACH':50};
+function log(m){let l=document.getElementById('log');l.innerHTML+='> '+m+'<br>';l.scrollTop=l.scrollHeight}
+function nearest(){let b=STOPS[0],bd=1e9;STOPS.forEach(s=>{let d=Math.hypot(s.x-x,s.y-y);if(d<bd){bd=d;b=s}});return {s:b,d:Math.round(bd*4)}}
+function upd(){document.getElementById('speed').innerText=speed;document.getElementById('fuel').innerText=Math.round(fuel)+'%';document.getElementById('conf').innerText=Math.round(conf)+'%';document.getElementById('fare').innerText=fare;document.getElementById('pax').innerText=pax+' passengers';document.getElementById('trip').innerText=tripKm.toFixed(1)+' km';let n=nearest();document.getElementById('next').innerText=n.s.n;document.getElementById('dist').innerText=n.d+'m away';let g=(fuel<=35||conf<=35)?'HUMAN GATE — STOP':'GATE OPEN';document.getElementById('gate').innerText=g;document.getElementById('gate').style.color=(fuel<=35||conf<=35)?'red':'#22c55e';document.getElementById('speed').style.color=speed>50?'red':speed>35?'orange':'#22c55e'}
+function draw(){let c=document.getElementById('map').getContext('2d');c.fillStyle='#1a2f1a';c.fillRect(0,0,900,240);c.fillStyle='#333';c.fillRect(0,100,900,50);c.strokeStyle='#fff';c.setLineDash([20,15]);c.beginPath();c.moveTo(0,125);c.lineTo(900,125);c.stroke();c.setLineDash([]);c.fillStyle='#fff';c.font='11px monospace';c.fillText('WATAMU ROAD — CHIMBAGO',10,95);
+c.strokeStyle='#22c55e';c.lineWidth=3;c.beginPath();c.moveTo(120,120);trail.forEach(p=>c.lineTo(p[0],p[1]));c.stroke();
+STOPS.forEach(s=>{c.fillStyle='#facc15';c.fillRect(s.x-10,s.y-10,20,20);c.fillStyle='#fff';c.font='bold 11px sans-serif';c.fillText(s.n,s.x-30,s.y-20)});
+c.fillStyle='#facc15';c.beginPath();c.arc(x,y,16,0,7);c.fill();c.fillStyle='#000';c.font='bold 16px sans-serif';c.fillText('🛺',x-12,y+6);c.fillStyle='#fff';c.font='bold 12px sans-serif';c.fillText(speed+' km/h • '+pax+' pax',x+20,y-12);
+if(speed>50){c.fillStyle='red';c.font='bold 18px sans-serif';c.fillText('⚠️ SLOW DOWN — Mirra guards passengers!',250,30)}}
+function calcFare(){let f=document.getElementById('from').value,t=document.getElementById('to').value;let key=f+'-'+t;let base=PRICES[key]||PRICES[t+'-'+f]||60;fare=base*Math.max(1,pax);log('💰 Fare '+f+' → '+t+' = KSh '+base+' x '+Math.max(1,pax)+' = KSh '+fare);upd()}
+function paxChange(d){pax=Math.max(0,Math.min(4,pax+d));log('👥 Passengers: '+pax+(pax==4?' — FULL, do not overload':' '));calcFare();upd();draw()}
+function startTrip(){if(driving)return;if(pax==0)log('⚠️ No passengers — are you sure?');driving=true;speed=25;calcFare();log('▶ START TRIP — '+document.getElementById('from').value+' → '+document.getElementById('to').value+' | Fare KSh '+fare);timer=setInterval(()=>{seconds++;tripKm+=speed/3600;fuel-=0.05;if(speed>50)conf-=0.3;document.getElementById('time').innerText=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');upd()},1000);upd();draw()}
+function stopTrip(){driving=false;speed=0;clearInterval(timer);log('⏸ HOLD — Stopped safely.');upd();draw()}
+function arrive(){stopTrip();log('✅ ARRIVED at '+nearest().s.n+' — Collect KSh '+fare+'. Asante sana!');pax=0;fare=0;upd();draw()}
+function brake(){speed=0;log('🛑 BRAKE — Hold.');upd();draw()}
+function horn(){log('📣 HORN — Piii! Excuse me, Chimbago coming through.')}
+function speedChange(d){if(!driving){log('⚠️ Start trip first');return}speed=Math.max(0,Math.min(70,speed+d));if(speed>50)log('⚠️ OVER 50 km/h — Confidence dropping. Sacrifice speed, save passengers.');upd();draw()}
+function drive(dx,dy){if(!driving){log('⚠️ START TRIP first');return}if(fuel<=35||conf<=35){log('🛑 HUMAN GATE 35% — STOP. Fuel/safety low. Champion: Sacrifice trip, save passengers.');stopTrip();return}x=Math.max(30,Math.min(870,x+dx*25));y=Math.max(40,Math.min(200,y+dy*18));trail.push([x,y]);if(trail.length>150)trail.shift();fuel-=0.8;conf-=speed>50?2:0.4;tripKm+=0.1;log('🛺 Drive → '+nearest().s.n+' '+nearest().d+'m | '+speed+' km/h | Fuel '+Math.round(fuel)+'%');upd();draw()}
+function reset(){x=120;y=120;speed=0;fuel=100;conf=100;pax=0;fare=0;tripKm=0;seconds=0;trail=[];stopTrip();log('↺ RESET DAY — New shift. Made in Africa With Love.');upd();draw()}
+document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k=='w')drive(0,-1);if(k=='s')drive(0,1);if(k=='a')drive(-1,0);if(k=='d')drive(1,0);if(k==' ')brake();if(k=='h')horn();if(k=='enter')startTrip()});
+upd();draw();log('TukTuk HUD ready — Low Graphics, no data burn. Ours.');
+</script></body></html>
