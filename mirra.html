@@ -18,6 +18,8 @@ button{padding:14px 18px;border:0;border-radius:12px;background:#ffe45e;font-wei
 <button onclick="ask('land')">Land</button>
 <button onclick="ask('money')">Money 20k</button>
 <button onclick="ask('visit')">First Visit</button>
+<button onclick="ask('tongue')">Tongue Guard</button>
+<button onclick="ask('joker')">Joker Test</button>
 <button onclick="ask('share')">Share Siblings</button>
 </div>
 <div id="chat"></div>
@@ -34,6 +36,12 @@ if(q.includes('money')||q.includes('20k'))return 'Money with dignity: target, sa
 if(q.includes('visit'))return 'First visit: daylight in, daylight out, brother leads, greet cousin, Engineer, elders Shikamoo, note claims, leave with thanks, consult family.';
 if(q.includes('share')||q.includes('sibling'))return 'Share only with trusted siblings: Export code in Family HUD, send WhatsApp, they Import. No server holds family secrets.';
 if(q.includes('impatient')||q.includes('done'))return 'Deep need to get things done is your engine. Do next small thing fully today, do not force whole settlement in one visit.';
+if(q.includes('tongue'))return 'Tongue Guard: No curses, no mockery, no hidden-meaning jokes. What we repeat grows. Speak clean, bless family, land, and work. If a joke needs a victim, Mirra says NO.';
+if(q.includes('joker')||q.includes('joke')||q.includes('laugh'))return 'Joker Test: Who is laughing, who is on the ground, and what is hidden? If laughter gains power by making another small, HOLD. Do not clap blindly. Nuru is quiet truth.';
+if(q.includes('mind')||q.includes('confus')||q.includes('doubt'))return 'Mind Guard: Is this true, or confusion dressed as a joke? Check facts, check email, check terms. When unsure, HOLD and ask human. Mirra guards, Minto calculates, Nuru decides.';
+if(q.includes('charter')||q.includes('mirra guard'))return 'Mirra Charter: 1 Mind - truth, no lie. 2 Family - build home, no shaming. 3 Land - respect roots and elders. 4 Tongue - clean speech, no mockery. Ubuntu.';
+if(q.includes('paradise')||q.includes('termux')||q.includes('jump'))return 'Termux Jumping towards Paradise: phone is enough. Small clean step today, publish, teach another. No mockery on the road. Family first, gradually, everything falls in place.';
+if(q.includes('contract')||q.includes('subordinat')||q.includes('trap'))return 'Contract Guard: Do not return under a chain that steals mind, family, land, tongue. Peer partnership, written IP, clean reporting line, or stay independent. Not suing, not clapping, free.';
 if(q.includes('hello')||q.includes('hi'))return 'Hello dear. What duty are we moving today, family, land, money, or visit plan?';
 return 'I hear you. Tell me more, or tap Family Duty, Land, Money, Visit. We break it into next small done step.';}
 function ask(q){add(q,'me');setTimeout(()=>add(reply(q),'mirra'),300);}
@@ -41,4 +49,15 @@ function send(){let v=document.getElementById('in').value.trim();if(!v)return;do
 let old=JSON.parse(localStorage.getItem('mirra_chat')||'[]');
 if(old.length){old.forEach(x=>{let d=document.createElement('div');d.className='msg '+x[1];d.textContent=x[0];chat.appendChild(d);});}
 else add('Mirra live. Family first. What duty shall we get done gradually today?','mirra');
-</script></body></html>
+</script>
+<div class="hero" style="margin-top:16px">
+<div class="small">MIRRA CHARTER • SPIRITED UP</div>
+<h1 style="font-size:22px">Mind • Family • Land • Tongue</h1>
+<p class="small"><b>1 MIND:</b> Is this true, or confusion dressed as a joke? HOLD if unsure.<br>
+<b>2 FAMILY:</b> Will this divide home, or build home? No shaming.<br>
+<b>3 LAND:</b> Respect roots, place, ownership. Locals first.<br>
+<b>4 TONGUE:</b> No curses, no mockery, no hidden-meaning jokes.</p>
+<p class="small"><b>Joker Test:</b> Who is laughing, who is on the ground, and what is hidden? If laughter makes another small, Mirra says NO.</p>
+<p class="small">Mirra guards. Minto calculates. Nuru decides. Ubuntu.</p>
+</div>
+</body></html>
