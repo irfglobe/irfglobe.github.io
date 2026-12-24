@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Duty HUD Africa</title>
+<style>
+body{margin:0;background:#07130c;color:#eaffea;font-family:system-ui}.wrap{max-width:760px;margin:auto;padding:18px}
+.hero{border:1px solid #2f6;border-radius:18px;padding:20px;background:linear-gradient(160deg,#0a2a16,#07130c 60%,#2a2105)}
+h1{margin:0;color:#ffe45e}.sub{color:#9f9}.gold{color:#ffe45e}
+.card{border:1px solid #245c35;border-radius:16px;padding:16px;margin:14px 0;background:#0b1f12}
+h2{color:#7dff9a;margin:0 0 10px}label{display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2f6;background:#041008;color:#fff}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#ffe45e;color:#111;font-weight:800;margin-top:12px}
+.small{color:#a9c9a9;font-size:14px;line-height:1.5}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="sub">FAMILY DUTY HUD • AFRICA • PRIVATE ON YOUR PHONE</div>
+<h1 id="title">Your Family Duty</h1><p class="gold" id="wordOut">Everything will fall in place gradually.</p>
+<p class="small" id="placeOut">Answer the questions. Your HUD customizes itself. Share only with trusted siblings.</p></div>
+
+<div class="card"><h2>1. Family Identity</h2>
+<label>Family name</label><input id="family" placeholder="e.g. Nyanchabo Family">
+<label>Home place / village / town</label><input id="place" placeholder="Village, ward, county, country">
+<label>Language / clan / community</label><input id="language" placeholder="Ekegusii, Dholuo, Kikuyu, Kuria, Suba, Kiswahili...">
+<label>Guiding word from mother, father, elder</label><textarea id="word" placeholder="Their exact words"></textarea></div>
+
+<div class="card"><h2>2. The Duty</h2>
+<label>Main duty</label><select id="duty"><option>Land and succession</option><option>Building home</option><option>Funeral and burial</option><option>School fees</option><option>Elder care</option><option>Harambee / family project</option><option>Business / farm</option><option>Reconciliation</option></select>
+<label>Story so far, what happened</label><textarea id="story"></textarea>
+<label>What must be done, in order</label><textarea id="steps"></textarea>
+<label>Risks, tricks, disputes to avoid</label><textarea id="risks"></textarea></div>
+
+<div class="card"><h2>3. People Map</h2>
+<label>Elder / gatekeeper, who leads talk</label><textarea id="elder"></textarea>
+<label>Custodian on ground</label><textarea id="custodian"></textarea>
+<label>Trusted anchors, elders, neighbours, titles</label><textarea id="anchors"></textarea>
+<label>Siblings and their roles</label><textarea id="siblings"></textarea></div>
+
+<div class="card"><h2>4. Money With Dignity</h2>
+<label>Target amount</label><input id="target" type="number" placeholder="20000">
+<label>Saved / contributed so far</label><input id="saved" type="number" placeholder="0">
+<label>Breakdown: transport, food, respect gift, emergency</label><textarea id="budget"></textarea>
+<p class="small" id="ready"></p></div>
+
+<div class="card"><h2>5. Memory and Place</h2>
+<label>House, neighbours, route, landmarks</label><textarea id="memory"></textarea>
+<label>Land, crops, trees, water, animals</label><textarea id="land"></textarea>
+<label>Documents, papers, debts, claims heard</label><textarea id="papers"></textarea></div>
+
+<div class="card"><h2>6. Rules and Visit Plan</h2>
+<label>Family rules: no signing alone, listen first...</label><textarea id="rules" placeholder="Daylight in, daylight out. Listen. No promises alone."></textarea>
+<label>Next visit / meeting date and plan</label><textarea id="visit"></textarea>
+<label>After meeting, what was said</label><textarea id="after"></textarea></div>
+
+<button onclick="save()">Save My Family HUD</button>
+<div class="card"><h2>Sibling Share</h2>
+<p class="small">Export copies a code. Send by WhatsApp only to trusted siblings. They paste and import.</p>
+<button onclick="exportData()">Export for Siblings</button>
+<label>Share code</label><textarea id="share" rows="5"></textarea>
+<button onclick="importData()" style="background:#7dff9a">Import Sibling Update</button></div>
+<p class="small" id="out"></p>
+</div><script>
+const ids=['family','place','language','word','duty','story','steps','risks','elder','custodian','anchors','siblings','target','saved','budget','memory','land','papers','rules','visit','after'];
+ids.forEach(id=>{let v=localStorage.getItem('fam_'+id);if(v)document.getElementById(id).value=v});
+function render(){document.getElementById('title').textContent=document.getElementById('family').value||'Your Family Duty';
+document.getElementById('wordOut').textContent=document.getElementById('word').value||'Everything will fall in place gradually.';
+document.getElementById('placeOut').textContent=[document.getElementById('place').value,document.getElementById('language').value,document.getElementById('duty').value].filter(Boolean).join(' • ');
+let t=+document.getElementById('target').value||0,s=+document.getElementById('saved').value||0;
+document.getElementById('ready').textContent=t?(s>=t?'Target ready. Dignity secured.':(t-s)+' remaining to target.'):'Set a target.';}
+function save(){ids.forEach(id=>localStorage.setItem('fam_'+id,document.getElementById(id).value));render();
+document.getElementById('out').textContent='Saved privately on this phone '+new Date().toLocaleString();}
+function exportData(){save();let d={};ids.forEach(id=>d[id]=document.getElementById(id).value);
+let code=btoa(unescape(encodeURIComponent(JSON.stringify(d))));document.getElementById('share').value=code;
+if(navigator.clipboard)navigator.clipboard.writeText(code);}
+function importData(){try{let d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('share').value.trim()))));
+ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});save();}catch(e){alert('Paste full valid code');}}
+render();
+</script></body></html>
