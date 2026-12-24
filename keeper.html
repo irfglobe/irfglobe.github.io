@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta Keeper HUD</title>
+<style>
+body{margin:0;background:#07130c;color:#eaffea;font-family:system-ui}.wrap{max-width:760px;margin:auto;padding:16px}
+.hero{border:1px solid #2f6;border-radius:18px;padding:18px;background:linear-gradient(160deg,#0a2a16,#07130c 60%,#2a2105)}
+h1{margin:0;color:#ffe45e}.small{color:#a9c9a9;line-height:1.5}
+.card{border:1px solid #245c35;border-radius:16px;padding:16px;margin:14px 0;background:#0b1f12}
+h2{color:#7dff9a;margin:0 0 10px}label{display:block;margin:12px 0 4px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #2f6;background:#041008;color:#fff}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#ffe45e;color:#111;font-weight:800;margin-top:12px}
+.step{display:flex;gap:12px;align-items:flex-start;border:1px solid #245c35;border-radius:14px;padding:14px;margin:10px 0;background:#041008}
+.step input{width:26px;height:26px;flex:0 0 auto}.done{opacity:.55;text-decoration:line-through}
+.phase{color:#ffe45e;font-weight:800;margin-top:18px}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="small">META KEEPER HUD • FIELD ACTION</div><h1>Keeper Steps</h1>
+<p class="small">Inform Minto. Keeper turns it into focused steps for the ground. Tick, note exact words, leave with dignity.</p></div>
+
+<div class="card"><h2>Inform Minto</h2>
+<label>Duty type</label><select id="duty"><option>Land visit</option><option>Succession meeting</option><option>Funeral duty</option><option>School duty</option><option>Hospital / elder care</option><option>Chief / office visit</option><option>Building home</option><option>Reconciliation</option></select>
+<label>Place</label><input id="place" placeholder="Nyanchabo / Masaba">
+<label>Elder who leads talk</label><input id="elder" placeholder="Elder brother">
+<label>Custodian / person on ground</label><input id="custodian" placeholder="Southern cousin">
+<label>Trusted anchors to greet</label><input id="anchors" placeholder="Engineer, Ombalo, elders Shikamoo">
+<label>Money dignity target / ready</label><input id="money" placeholder="20k ready">
+<label>Main risk to avoid</label><input id="risk" placeholder="Tricksome claims, signing, promises">
+<button onclick="generate()">Generate Keeper Steps</button></div>
+
+<div class="card"><h2>Field Steps</h2><div id="steps"><p class="small">Inform Minto above, generate steps.</p></div>
+<label>Field notes, exact words heard</label><textarea id="notes" rows="6"></textarea>
+<button onclick="save()">Save Keeper Buffer</button>
+<button onclick="exportData()" style="background:#7dff9a">Export to Siblings</button>
+<label>Share code</label><textarea id="share" rows="4"></textarea>
+<button onclick="importData()" style="background:#7dff9a">Import Sibling Update</button>
+<p class="small" id="out"></p></div>
+<p class="small"><a href="family.html" style="color:#ffe45e">Family Duty HUD</a> • <a href="mirra.html" style="color:#ffe45e">Mirra Live</a> • <a href="index.html" style="color:#7dff9a">Minto HUD</a></p>
+</div><script>
+const ids=['duty','place','elder','custodian','anchors','money','risk','notes'];
+ids.forEach(id=>{let v=localStorage.getItem('keeper_'+id);if(v)document.getElementById(id).value=v});
+let fam={};try{['family','place','elder','custodian','anchors','target'].forEach(k=>{let v=localStorage.getItem('fam_'+k);if(v)fam[k]=v});
+if(fam.place&&!document.getElementById('place').value)document.getElementById('place').value=fam.place;
+if(fam.elder&&!document.getElementById('elder').value)document.getElementById('elder').value=fam.elder;
+if(fam.custodian&&!document.getElementById('custodian').value)document.getElementById('custodian').value=fam.custodian;
+if(fam.anchors&&!document.getElementById('anchors').value)document.getElementById('anchors').value=fam.anchors;}catch(e){}
+function val(id,d){return document.getElementById(id).value.trim()||d}
+function generate(){save();
+let duty=val('duty','duty'),place=val('place','the place'),elder=val('elder','elder'),cust=val('custodian','custodian'),anch=val('anchors','trusted anchors'),money=val('money','money ready'),risk=val('risk','rushed decisions');
+let phases=[
+['BEFORE LEAVING',[elder+' confirmed and leading talk',money+' dignity checked, not flashy, not broke','Phone charged, Family HUD share code backed up','Daylight plan for '+place+', return transport secured']],
+['ARRIVAL',['Greet '+cust+' with respect first','Greet '+anch+' by title','Sit where placed, observe house, neighbours, landmarks','State purpose calmly: listen, learn, consult family']],
+['LISTEN MODE',['Note exact claims, boundaries, occupants, papers mentioned','Ask who farms, crops, trees, water, debts, changes since mother','Watch risk: '+risk,'Do not sign, promise, argue, or measure provocatively']],
+['OBSERVE',['Waterlogged and dry areas, crops, blue gum, forest, birds','Route, neighbours, new structures, subdivisions','Photos only with permission']],
+['CLOSING',['Thank '+cust+' and elders','No decision today, consult family gradually','Return date only if '+elder+' agrees','Leave daylight, dignity intact']],
+['AFTER',['Record exact words in notes below','Update Family Duty HUD','Export to trusted siblings','Choose next small done step']]];
+let html='',n=0;
+phases.forEach(p=>{html+='<div class="phase">'+p[0]+'</div>';p[1].forEach(s=>{n++;let checked=localStorage.getItem('keeper_step_'+n)==='1'?'checked':'';
+html+='<div class="step"><input type="checkbox" id="step'+n+'" '+checked+' onchange="tick('+n+')"><div id="txt'+n+'" class="'+(checked?'done':'')+'">'+s+'</div></div>';});});
+document.getElementById('steps').innerHTML=html;
+document.getElementById('out').textContent='Keeper steps generated for '+duty+' at '+place;}
+function tick(n){let c=document.getElementById('step'+n).checked;localStorage.setItem('keeper_step_'+n,c?'1':'0');
+document.getElementById('txt'+n).className=c?'done':'';
+if(c){let notes=document.getElementById('notes');notes.value+='\n['+new Date().toLocaleString()+'] Done: '+document.getElementById('txt'+n).textContent;save();}}
+function save(){ids.forEach(id=>localStorage.setItem('keeper_'+id,document.getElementById(id).value));
+document.getElementById('out').textContent='Saved privately '+new Date().toLocaleString();}
+function exportData(){save();let d={};ids.forEach(id=>d[id]=document.getElementById(id).value);
+let code=btoa(unescape(encodeURIComponent(JSON.stringify(d))));document.getElementById('share').value=code;
+if(navigator.clipboard)navigator.clipboard.writeText(code);}
+function importData(){try{let d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('share').value.trim()))));
+ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});generate();}catch(e){alert('Paste full valid code');}}
+generate();
+</script></body></html>
