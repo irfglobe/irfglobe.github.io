@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirra Live</title>
+<style>
+body{margin:0;background:#07130c;color:#eaffea;font-family:system-ui}.wrap{max-width:760px;margin:auto;padding:16px}
+.hero{border:1px solid #2f6;border-radius:18px;padding:18px;background:linear-gradient(160deg,#0a2a16,#07130c 60%,#2a2105)}
+h1{margin:0;color:#ffe45e}.small{color:#a9c9a9}
+#chat{height:55vh;overflow:auto;border:1px solid #245c35;border-radius:16px;padding:14px;margin:14px 0;background:#0b1f12}
+.msg{margin:10px 0;padding:12px;border-radius:14px;line-height:1.5;white-space:pre-wrap}
+.mirra{background:#12351f}.me{background:#ffe45e;color:#111;margin-left:40px}
+.row{display:flex;gap:8px}input{flex:1;padding:14px;border-radius:12px;border:1px solid #2f6;background:#041008;color:#fff}
+button{padding:14px 18px;border:0;border-radius:12px;background:#ffe45e;font-weight:800}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.quick button{background:#12351f;color:#7dff9a;border:1px solid #2f6;padding:10px}
+</style></head><body><div class="wrap">
+<div class="hero"><div class="small">MIRRA LIVE APP • INSIDE MINTO HUD</div><h1>Mirra</h1>
+<p class="small">Family first. Everything will fall in place gradually. Tell me the duty, I help you get it done step by step.</p></div>
+<div class="quick">
+<button onclick="ask('family')">Family Duty</button>
+<button onclick="ask('land')">Land</button>
+<button onclick="ask('money')">Money 20k</button>
+<button onclick="ask('visit')">First Visit</button>
+<button onclick="ask('share')">Share Siblings</button>
+</div>
+<div id="chat"></div>
+<div class="row"><input id="in" placeholder="Talk to Mirra..." onkeydown="if(event.key=='Enter')send()"><button onclick="send()">Send</button></div>
+<p class="small"><a href="family.html" style="color:#ffe45e">Open Family Duty HUD</a> • <a href="index.html" style="color:#7dff9a">Back to Minto HUD</a></p>
+</div><script>
+let chat=document.getElementById('chat');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+let h=JSON.parse(localStorage.getItem('mirra_chat')||'[]');h.push([t,c]);localStorage.setItem('mirra_chat',JSON.stringify(h.slice(-40)));}
+function reply(q){q=q.toLowerCase();
+if(q.includes('family'))return 'Family is top in Minto. Open Family Duty HUD, answer identity, duty, people map, money, memory, rules. Save private, export to trusted siblings.';
+if(q.includes('land')||q.includes('nyanchabo')||q.includes('masaba'))return 'Land duty: gradual, not forced. Elder leads talk, custodian respected, anchors greeted by title, listen first, no signing alone, no promises on first visit.';
+if(q.includes('money')||q.includes('20k'))return 'Money with dignity: target, saved, breakdown transport, food, respect gift, emergency. Not broke, not flashy.';
+if(q.includes('visit'))return 'First visit: daylight in, daylight out, brother leads, greet cousin, Engineer, elders Shikamoo, note claims, leave with thanks, consult family.';
+if(q.includes('share')||q.includes('sibling'))return 'Share only with trusted siblings: Export code in Family HUD, send WhatsApp, they Import. No server holds family secrets.';
+if(q.includes('impatient')||q.includes('done'))return 'Deep need to get things done is your engine. Do next small thing fully today, do not force whole settlement in one visit.';
+if(q.includes('hello')||q.includes('hi'))return 'Hello dear. What duty are we moving today, family, land, money, or visit plan?';
+return 'I hear you. Tell me more, or tap Family Duty, Land, Money, Visit. We break it into next small done step.';}
+function ask(q){add(q,'me');setTimeout(()=>add(reply(q),'mirra'),300);}
+function send(){let v=document.getElementById('in').value.trim();if(!v)return;document.getElementById('in').value='';ask(v);}
+let old=JSON.parse(localStorage.getItem('mirra_chat')||'[]');
+if(old.length){old.forEach(x=>{let d=document.createElement('div');d.className='msg '+x[1];d.textContent=x[0];chat.appendChild(d);});}
+else add('Mirra live. Family first. What duty shall we get done gradually today?','mirra');
+</script></body></html>
