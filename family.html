@@ -55,6 +55,7 @@ button{width:100%;padding:15px;border:0;border-radius:12px;background:#ffe45e;co
 <label>Share code</label><textarea id="share" rows="5"></textarea>
 <button onclick="importData()" style="background:#7dff9a">Import Sibling Update</button></div>
 <p class="small" id="out"></p>
+<div class="card"><p class="small" style="text-align:center">Family Duty HUD Africa<br>Origin: Nyanchabo Family Duty, mother’s word: everything will fall in place gradually.<br>Built by IRF Globe, WhatsApp to Termux to GitHub, single push.<br>Private on your phone. Share only with trusted siblings.</p></div>
 </div><script>
 const ids=['family','place','language','word','duty','story','steps','risks','elder','custodian','anchors','siblings','target','saved','budget','memory','land','papers','rules','visit','after'];
 ids.forEach(id=>{let v=localStorage.getItem('fam_'+id);if(v)document.getElementById(id).value=v});
