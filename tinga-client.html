@@ -34,4 +34,5 @@ let a=JSON.parse(localStorage.getItem('tinga')||'[]');a.push(d);localStorage.set
 out.textContent='Saved buffered: '+a.length+' answer(s) on this phone.'};
 function send(){let a=localStorage.getItem('tinga')||'[]';navigator.clipboard?.writeText(a);
 out.textContent='Copied JSON. Paste in WhatsApp to ACSKE. '+a}
-</script></body></html>
+</script><script src="mirra-presence.js" defer></script>
+</body></html>

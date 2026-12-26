@@ -72,4 +72,5 @@ function rth(){pos=[...HOME];alt=0;airborne=false;log('🏠 RETURN HOME — Chim
 function cam(){camMode=(camMode+1)%2;if(camMode==1)map.flyTo({center:pos,pitch:0,bearing:0,zoom:15});else map.flyTo({center:pos,pitch:60,bearing:heading});log('🎥 Camera: '+(camMode==1?'TOP VIEW':'FOLLOW PILOT'))}
 document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k=='w'||k=='arrowup')move(1,0);if(k=='s'||k=='arrowdown')move(-1,0);if(k=='a'||k=='arrowleft')move(0,-1);if(k=='d'||k=='arrowright')move(0,1);if(k=='q')yaw(-15);if(k=='e')yaw(15);if(k=='r')altUp();if(k=='f')altDown();if(k==' ')hover();if(k=='h')rth();});
 upd();log('Pilot Console ready. Open Source Earth. No Google Key. Made in Africa With Love.');
-</script></body></html>
+</script><script src="mirra-presence.js" defer></script>
+</body></html>

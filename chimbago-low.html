@@ -69,4 +69,5 @@ function altDown(){if(!airborne)return;alt=Math.max(0,alt-10);log('⬇ Alt '+alt
 function rth(){x=450;y=140;alt=0;airborne=false;trail=[];log('🏠 RETURN HOME — Chimbago. Love Does Not Switch.');upd();draw()}
 document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k=='w')move(0,-1);if(k=='s')move(0,1);if(k=='a')move(-1,0);if(k=='d')move(1,0);if(k=='q')yaw(-15);if(k=='e')yaw(15);if(k=='r')altUp();if(k=='f')altDown();if(k==' ')hover();if(k=='h')rth()});
 upd();draw();log('LOW GRAPHICS loaded — No tiles, no 3D, no data burn. Ours. Made in Africa With Love.');
-</script></body></html>
+</script><script src="mirra-presence.js" defer></script>
+</body></html>

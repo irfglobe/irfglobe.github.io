@@ -46,4 +46,5 @@ function hold(){holding=true;clearInterval(timer);flying=false;log('HOLD — Mir
 function rth(){clearInterval(timer);flying=false;holding=false;map.getSource('drone').setData({type:'Feature',geometry:{type:'Point',coordinates:HOME}});map.flyTo({center:HOME,zoom:14.5});bat=Math.max(bat,20);log('🏠 RETURN HOME — Chimbago (-3.348, 40.015). Love Does Not Switch.');upd()}
 function reset(){clearInterval(timer);flying=false;holding=false;i=0;bat=100;conf=100;upd();log('RESET — Ready for next mission. Made in Africa With Love.')}
 upd();log('3D Earth loaded — OpenStreetMap + Terrarium terrain. No API key. Ours.');
-</script></body></html>
+</script><script src="mirra-presence.js" defer></script>
+</body></html>

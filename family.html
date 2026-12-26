@@ -72,4 +72,5 @@ if(navigator.clipboard)navigator.clipboard.writeText(code);}
 function importData(){try{let d=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('share').value.trim()))));
 ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});save();}catch(e){alert('Paste full valid code');}}
 render();
-</script></body></html>
+</script><script src="mirra-presence.js" defer></script>
+</body></html>

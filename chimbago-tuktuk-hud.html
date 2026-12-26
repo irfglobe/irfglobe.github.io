@@ -82,4 +82,5 @@ function drive(dx,dy){if(!driving){log('⚠️ START TRIP first');return}if(fuel
 function reset(){x=120;y=120;speed=0;fuel=100;conf=100;pax=0;fare=0;tripKm=0;seconds=0;trail=[];stopTrip();log('↺ RESET DAY — New shift. Made in Africa With Love.');upd();draw()}
 document.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(k=='w')drive(0,-1);if(k=='s')drive(0,1);if(k=='a')drive(-1,0);if(k=='d')drive(1,0);if(k==' ')brake();if(k=='h')horn();if(k=='enter')startTrip()});
 upd();draw();log('TukTuk HUD ready — Low Graphics, no data burn. Ours.');
-</script></body></html>
+</script><script src="mirra-presence.js" defer></script>
+</body></html>
