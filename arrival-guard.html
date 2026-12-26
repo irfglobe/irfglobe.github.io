@@ -81,4 +81,10 @@ function clearPlan(){ids.forEach(id=>{localStorage.removeItem('arrival_'+id);doc
 function sharePlan(){savePlan();let t='Mirra Arrival Guard - PRIVATE\nTraveller: '+name.value+'\nStage: '+stage.value+'\nTime: '+time.value+'\nKeeper: '+keeper.value+'\nEscort: '+escort.value+'\nNote: '+note.value+'\nCheck-in: At stage / Moving / At gate / Inside safe';
 if(navigator.share)navigator.share({title:'Arrival Guard',text:t});else location.href='https://wa.me/?text='+encodeURIComponent(t)}
 loadPlan();
-</script></body></html>
+</script>
+<div style="background:#151c33;border:1px solid #2a355c;border-radius:16px;padding:16px;margin:16px auto;max-width:760px;font-family:system-ui,sans-serif">
+<h2 style="color:#ffd166">🤝 How To Partner With Us</h2>
+<p style="color:#eef2ff">Pilot, safety, knowledge, or sponsoring partner. Accountable, transparent, dignity first.</p>
+<p><a href="partner.html" style="color:#8ecae6;font-weight:700">Partner With Purpose</a></p>
+</div>
+</body></html>
