@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mwabo Water Guardian | IRF Globe</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#0b1020;color:#eef2ff;margin:0;padding:18px;line-height:1.6}
+main{max-width:760px;margin:auto}h1{color:#ffd166}h2{color:#8ecae6}
+.card{background:#151c33;border:1px solid #2a355c;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;margin:10px 0 4px}input,select,textarea{width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #2a355c;background:#0b1020;color:#fff}
+button{background:#ffd166;border:0;border-radius:12px;padding:12px 16px;font-weight:800;margin:10px 6px 0 0}
+a{color:#8ecae6;font-weight:700}.result{font-size:1.1em;color:#ffd166;font-weight:700}.small{opacity:.85}
+</style></head><body><main>
+<p class="small">IRF Globe - Mwabo Home Guardian - Kisii Poly Module Contest - ASK 2027</p>
+<h1>💧 Mwabo Water Guardian</h1>
+<p><b>Free tools for all. Paid kit, installation, and repair by credited local graduates.</b></p>
+<p>Paid-for water should not leak into mud. Mirra guards. Minto calculates. Nuru decides.</p>
+
+<div class="card"><h2>1. Leak Loss Calculator</h2>
+<label>Leak flow, litres per minute</label><input id="flow" type="number" value="2" min="0" step="0.1">
+<label>Hours leaking per day</label><input id="hours" type="number" value="12" min="0" max="24">
+<label>Water price, KES per 1,000 litres</label><input id="price" type="number" value="150" min="0">
+<button onclick="calcLeak()">Calculate Loss</button>
+<p class="result" id="leakOut"></p></div>
+
+<div class="card"><h2>2. Tank Overflow Checker</h2>
+<label>Tank size, litres</label><input id="tank" type="number" value="5000">
+<label>Pump fills, litres per hour</label><input id="pump" type="number" value="1000">
+<label>Hours pump runs unattended</label><input id="pumpHours" type="number" value="6">
+<label>Home use during that time, litres</label><input id="use" type="number" value="500">
+<button onclick="calcTank()">Check Overflow Risk</button>
+<p class="result" id="tankOut"></p></div>
+
+<div class="card"><h2>3. Report a Leak</h2>
+<label>Place / estate / school / market</label><input id="place" placeholder="e.g. Keroka stage, near tank">
+<label>County</label><select id="county"><option>Nyamira</option><option>Kisii</option><option>Other</option></select>
+<label>What is leaking?</label><textarea id="desc" rows="3" placeholder="Burst pipe, tank overflow, unattended tap..."></textarea>
+<label>Your name, optional</label><input id="name">
+<button onclick="reportLeak()">Create Leak Ticket</button>
+<button onclick="shareTicket()">Share Ticket</button>
+<p class="result" id="ticketOut"></p>
+<p class="small">Ticket stays on your phone until you share it to Keeper, plumber, NYAWASCO, GWASCO, or scheme committee. No private data sold.</p></div>
+
+<div class="card"><h2>4. Pilot Dashboard, ASK 2027</h2>
+<p>Target: 10 pilot sites, Nyamira and Kisii, 90 days.</p>
+<ul><li>Litres saved: measuring soon</li><li>Leak response time: measuring soon</li><li>Overflow events prevented: measuring soon</li>
+<li>Student builders credited: Kisii Poly module teams</li><li>Display: Kisii ASK Show, 8-11 July 2027</li></ul>
+<p><a href="partner.html">Partner With Us</a> | <a href="arrival-guard.html">Arrival Guard</a> | <a href="index.html">Home</a></p></div>
+
+<div class="card"><h2>Free Door, Paid House</h2>
+<p>Free: calculator, leak report, training, public dashboard, open-source Mirra.</p>
+<p>Paid: Smart Tank kit, installation, calibration, warranty, repair, utility analytics. Graduates earn, manufacturer pays training levy.</p></div>
+</main>
+<script>
+function n(id){return parseFloat(document.getElementById(id).value)||0}
+function calcLeak(){var litres=n('flow')*60*n('hours');var month=litres*30;var cost=month/1000*n('price');
+document.getElementById('leakOut').textContent='Loss: '+litres.toLocaleString()+' litres/day, '+month.toLocaleString()+' litres/month, about KES '+Math.round(cost).toLocaleString()+'/month.'}
+function calcTank(){var inflow=n('pump')*n('pumpHours');var net=inflow-n('use');var over=Math.max(0,net-n('tank'));
+document.getElementById('tankOut').textContent=over>0?('Overflow risk: about '+over.toLocaleString()+' litres may spill. Guardian alert + auto-off recommended.'):('No overflow in this estimate. Net inflow '+net.toLocaleString()+' litres, tank can hold it.')}
+var ticket='';
+function reportLeak(){ticket='MWABO LEAK TICKET '+new Date().toISOString().slice(0,10)+'-'+Math.floor(1000+Math.random()*9000)
++'\nCounty: '+document.getElementById('county').value+'\nPlace: '+document.getElementById('place').value
++'\nProblem: '+document.getElementById('desc').value+'\nReporter: '+(document.getElementById('name').value||'Anonymous')
++'\nPlease repair and reply with photo when done. IRF Globe Water Guardian.';
+document.getElementById('ticketOut').innerText=ticket}
+function shareTicket(){if(!ticket)reportLeak();
+if(navigator.share)navigator.share({title:'Mwabo Leak Ticket',text:ticket});
+else{navigator.clipboard.writeText(ticket);alert('Ticket copied. Paste to Keeper / plumber / water company.')}}
+calcLeak();calcTank();
+</script>
+<script src="mirra-presence.js" defer></script>
+</body></html>
