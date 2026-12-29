@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mirra Holiday Tuition</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f7f4;color:#17301f}
+header{background:#14532d;color:#fff;padding:24px;text-align:center}
+main{max-width:820px;margin:auto;padding:16px}
+.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0}
+button{background:#15803d;color:#fff;border:0;padding:10px;border-radius:8px;margin:4px}
+.alt{background:#eab308;color:#111}
+input{padding:10px;width:160px}
+.hint,.sol{display:none;background:#fef9c3;padding:10px;margin-top:8px}
+.sol{background:#dcfce7}
+</style></head><body>
+<header><h1>Mirra Holiday Tuition</h1>
+<p>Form 4 Maths: Basketry to School Bags</p>
+<p>Learner first. Hint second. Answer last.</p></header>
+<main>
+<div class="card"><h2>Partnership Rules</h2>
+<p>Parent and teacher remain authority. No copying.</p>
+<p>Learners design and cost, adults manufacture and earn.</p>
+<p><b>Score:</b> <span id="score">0</span>/10</p></div>
+<div id="quiz"></div>
+<div class="card"><h2>Maths to Local Industry</h2>
+<p>Basketry groups weave panels. Tailors and Kisii Poly sew prototypes.</p>
+<p>Learner designers credited on tag. School pre-orders, public receipts.</p>
+<p><a href="index.html">Home</a> | <a href="water-guardian.html">Water Guardian</a></p></div>
+</main>
+<script>
+const Q=[
+["Algebra, costing","Canvas 420, zip 80, straps 60, labour x. Total 760. Find x.",200,"Add known costs.","560, so 760-560.","KES 200"],
+["Simultaneous equations","3 baskets + 2 bags = 17m. 1 basket + 4 bags = 19m. Metres per bag?",4,"Multiply second by 3.","Eliminate baskets.","Bag 4m, basket 3m"],
+["Circles, basket rim","Diameter 35cm, pi=22/7. Circumference cm?",110,"C = pi x d.","22/7 x 35.","110cm. 20 baskets = 22m"],
+["Area and wastage","Area 3600cm2, wastage 15%. Fabric in m2?",0.414,"Add 15%.","3600 x 1.15 = 4140.","0.414 m2"],
+["Volume","Basket radius 14cm, height 30cm. Litres?",18.48,"V = pi r2 h.","18480 cm3.","18.48 litres"],
+["Trigonometry","Strap: horizontal 24cm, vertical 10cm. Length cm?",26,"Pythagoras.","Root of 576+100.","26cm, angle 22.6 degrees"],
+["Percentages","Cost 760, price 1000. Percentage profit?",31.6,"Profit 240.","240/760 x 100.","31.6%. Discount price 900"],
+["Statistics","Defects 2,3,3,5,7. Mean?",4,"Sum divide 5.","Sum 20.","Mean 4, median 3, mode 3"],
+["Probability","8 good, 2 faulty. P(both good) decimal?",0.622,"First 8/10.","Then 7/9, multiply.","28/45 = 0.622"],
+["Break-even","Fixed 12000, baskets 30x150, bag profit 240. Bags needed?",32,"Baskets give 4500.","7500/240=31.25.","32 bags"]
+];
+let done=new Set();
+const quiz=document.getElementById('quiz');
+Q.forEach(function(q,i){
+ var d=document.createElement('div');
+ d.className='card';
+ d.innerHTML='<h3>'+(i+1)+'. '+q[0]+'</h3><p>'+q[1]+'</p>'
+ +'<input id="a'+i+'" type="number" step="any" placeholder="Answer">'
+ +'<button onclick="check('+i+')">Check</button>'
+ +'<button class="alt" onclick="show(\'h'+i+'\')">Hint 1</button>'
+ +'<button class="alt" onclick="show(\'g'+i+'\')">Hint 2</button>'
+ +'<button onclick="show(\'s'+i+'\')">Solution</button>'
+ +'<p id="f'+i+'"></p>'
+ +'<div class="hint" id="h'+i+'">'+q[3]+'</div>'
+ +'<div class="hint" id="g'+i+'">'+q[4]+'</div>'
+ +'<div class="sol" id="s'+i+'">'+q[5]+'</div>';
+ quiz.appendChild(d);
+});
+function show(id){
+ document.getElementById(id).style.display='block';
+}
+function check(i){
+ var v=parseFloat(document.getElementById('a'+i).value);
+ var ok=Math.abs(v-Q[i][2])<0.05;
+ document.getElementById('f'+i).textContent=
+ ok?'Correct. Teach it back in your own words.':'Not yet. Hint 1, then retry.';
+ if(ok&&!done.has(i)){
+  done.add(i);
+  document.getElementById('score').textContent=done.size;
+ }
+}
+</script></body></html>
