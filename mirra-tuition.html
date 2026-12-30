@@ -26,6 +26,7 @@ input{padding:10px;width:160px}
 <p>Basketry groups weave panels. Tailors and Kisii Poly sew prototypes.</p>
 <p>Learner designers credited on tag. School pre-orders, public receipts.</p>
 <p><a href="index.html">Home</a> | <a href="water-guardian.html">Water Guardian</a></p></div>
+<p><button onclick="shareScore()" style="background:#25D366;color:#fff;border:0;padding:14px 18px;border-radius:12px;font-weight:800">📲 Send DONE Score to Parent/Teacher</button></p>
 </main>
 <script>
 const Q=[
@@ -70,4 +71,5 @@ function check(i){
   document.getElementById('score').textContent=done.size;
  }
 }
+function shareScore(){var s=document.getElementById('score').textContent;var t=encodeURIComponent('DONE '+s+'/10 Mirra Holiday Tuition. I will teach back one answer. https://irfglobe.github.io/mirra-tuition.html');window.open('https://wa.me/?text='+t);}
 </script></body></html>
