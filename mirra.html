@@ -30,6 +30,9 @@ let chat=document.getElementById('chat');
 function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.textContent=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
 let h=JSON.parse(localStorage.getItem('mirra_chat')||'[]');h.push([t,c]);localStorage.setItem('mirra_chat',JSON.stringify(h.slice(-40)));}
 function reply(q){q=q.toLowerCase();
+if(q.includes('minto'))return 'Minto is Ekegusii for our home. Minto runs the script and keeps Mirra rooted and stable as she traverses global cultural diversity. Mirra moves. Minto roots. Open Minto: Our Home.';
+if(q.includes('blind')||q.includes('judicial')||q.includes('court'))return 'The blindness of the judicial system is not compulsory for everyone living within a government declared jurisdiction. Good blindness refuses favour. Bad blindness refuses context. A home must learn to see its people properly.';
+if(/\bmps?\b/.test(q)||q.includes('parliament')||q.includes('law'))return 'Just because some MPs, who were not voted in by everyone alive, failed to foresee and correct a law, that should not be ground for subjecting everyone to misjudgment. Patch the law, do not transfer the guilt.';
 if(q.includes('family'))return 'Family is top in Minto. Open Family Duty HUD, answer identity, duty, people map, money, memory, rules. Save private, export to trusted siblings.';
 if(q.includes('land')||q.includes('nyanchabo')||q.includes('masaba'))return 'Land duty: gradual, not forced. Elder leads talk, custodian respected, anchors greeted by title, listen first, no signing alone, no promises on first visit.';
 if(q.includes('money')||q.includes('20k'))return 'Money with dignity: target, saved, breakdown transport, food, respect gift, emergency. Not broke, not flashy.';
